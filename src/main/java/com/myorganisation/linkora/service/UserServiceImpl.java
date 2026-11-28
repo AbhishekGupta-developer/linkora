@@ -5,9 +5,12 @@ import com.myorganisation.linkora.dto.response.GenericResponseDto;
 import com.myorganisation.linkora.dto.response.UserResponseDto;
 import com.myorganisation.linkora.entity.Account;
 import com.myorganisation.linkora.entity.User;
+import com.myorganisation.linkora.entity.UserMetaData;
 import com.myorganisation.linkora.enums.Gender;
 import com.myorganisation.linkora.repository.AccountRepository;
+import com.myorganisation.linkora.repository.UserMetaDataRepository;
 import com.myorganisation.linkora.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -18,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+//@Transactional
 public class UserServiceImpl implements UserService {
 
     // DEPENDENCY INJECTION USING AUTOWIRED ANNOTATION => NOT RECOMMENDED
@@ -28,13 +32,16 @@ public class UserServiceImpl implements UserService {
     // DEPENDENCY INJECTION USING CONSTRUCTOR (PARAMETERISED) INJECTION => RECOMMENDED
     private final UserRepository userRepository;
     private final AccountRepository accountRepository;
+    private final UserMetaDataRepository userMetaDataRepository;
 
-    public UserServiceImpl(UserRepository userRepository, AccountRepository accountRepository) {
+    public UserServiceImpl(UserRepository userRepository, AccountRepository accountRepository, UserMetaDataRepository userMetaDataRepository) {
         this.userRepository = userRepository;
         this.accountRepository = accountRepository;
+        this.userMetaDataRepository = userMetaDataRepository;
     }
 
     @Override
+    @Transactional
     public UserResponseDto registerUser(UserRequestDto userRequestDto) {
         User user = mapUserRequestDtoToUser(userRequestDto, new User());
 
@@ -44,6 +51,13 @@ public class UserServiceImpl implements UserService {
         user.setAccount(account);
 
         userRepository.save(user);
+
+        UserMetaData userMetaData = new UserMetaData();
+        userMetaData.setUserId(user.getId());
+        userMetaData.setInterest(null);
+
+        userMetaDataRepository.save(userMetaData);
+
 
         return mapUserToUserResponseDto(user);
     }
