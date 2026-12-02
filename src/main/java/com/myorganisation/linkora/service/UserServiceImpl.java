@@ -7,6 +7,7 @@ import com.myorganisation.linkora.entity.Account;
 import com.myorganisation.linkora.entity.User;
 import com.myorganisation.linkora.entity.UserMetaData;
 import com.myorganisation.linkora.enums.Gender;
+import com.myorganisation.linkora.exception.UserNotFoundException;
 import com.myorganisation.linkora.repository.AccountRepository;
 import com.myorganisation.linkora.repository.UserMetaDataRepository;
 import com.myorganisation.linkora.repository.UserRepository;
@@ -66,9 +67,9 @@ public class UserServiceImpl implements UserService {
     public UserResponseDto getUser(Long id) {
 //        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User doesn't exist"));
 
-        User user = userRepository.findById(id).orElse(null);
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User id: " + id + " doesn't exist!"));
 
-        return (user != null) ? mapUserToUserResponseDto(user) : null;
+        return mapUserToUserResponseDto(user);
     }
 
     @Override
@@ -88,11 +89,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto updateUser(Long id, UserRequestDto userRequestDto) {
-        User user = userRepository.findById(id).orElse(null);
-
-        if(user == null) {
-            return null;
-        }
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User id: " + id + " doesn't exist!"));
 
         user = mapUserRequestDtoToUser(userRequestDto, user);
 

@@ -19,9 +19,9 @@ public class NotificationTask {
 //    }
 
     // Every 2 seconds
-    @Scheduled(cron = "*/2 * * * * ?")
-    public void method1() {
-        String time = LocalDateTime.now(ZoneId.of("Asia/Kolkata")).format(formatter);
-        System.out.println(time);
-    }
+//    @Scheduled(cron = "*/2 * * * * ?")
+//    public void method1() {
+//        String time = LocalDateTime.now(ZoneId.of("Asia/Kolkata")).format(formatter);
+//        System.out.println(time);
+//    }
 }
