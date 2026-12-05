@@ -22,4 +22,6 @@ public interface UserService {
 
     Page<User> getUserPage(int pageIndex, int pageSize, String sortBy, String sortOrder);
     Page<UserResponseDto> getUserResponsePage(int pageIndex, int pageSize, String sortBy, String sortOrder);
+
+    Boolean isNoUserPresent();
 }

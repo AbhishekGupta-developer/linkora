@@ -12,6 +12,8 @@ import com.myorganisation.linkora.repository.AccountRepository;
 import com.myorganisation.linkora.repository.UserMetaDataRepository;
 import com.myorganisation.linkora.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -34,6 +36,8 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final AccountRepository accountRepository;
     private final UserMetaDataRepository userMetaDataRepository;
+
+    private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
     public UserServiceImpl(UserRepository userRepository, AccountRepository accountRepository, UserMetaDataRepository userMetaDataRepository) {
         this.userRepository = userRepository;
@@ -75,6 +79,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<UserResponseDto> getAllUsers() {
         List<User> userList = userRepository.findAll();
+
+        if(userList.isEmpty()) {
+            logger.info("There is no users in DB!");
+        }
 
         // Native Query
 //        List<User> userList = userRepository.getAllUsers();
@@ -167,6 +175,11 @@ public class UserServiceImpl implements UserService {
         return userRepository.findAll(pageable).map(this::mapUserToUserResponseDto);
 
 //        return userRepository.findAll(pageable).map(user -> mapUserToUserResponseDto(user));
+    }
+
+    @Override
+    public Boolean isNoUserPresent() {
+        return userRepository.count() == 0;
     }
 
     // helper methods
