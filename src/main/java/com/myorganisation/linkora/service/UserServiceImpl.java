@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -36,13 +37,15 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final AccountRepository accountRepository;
     private final UserMetaDataRepository userMetaDataRepository;
+    private final PasswordEncoder passwordEncoder;
 
     private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
-    public UserServiceImpl(UserRepository userRepository, AccountRepository accountRepository, UserMetaDataRepository userMetaDataRepository) {
+    public UserServiceImpl(UserRepository userRepository, AccountRepository accountRepository, UserMetaDataRepository userMetaDataRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.accountRepository = accountRepository;
         this.userMetaDataRepository = userMetaDataRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -202,9 +205,11 @@ public class UserServiceImpl implements UserService {
     private User mapUserRequestDtoToUser(UserRequestDto userRequestDto, User user) {
         user.setFirstName(userRequestDto.getFirstName());
         user.setLastName(userRequestDto.getLastName());
+        user.setUsername(userRequestDto.getUsername());
         user.setGender(userRequestDto.getGender());
+        user.setRole(userRequestDto.getRole());
         user.setEmail(userRequestDto.getEmail());
-        user.setPassword(userRequestDto.getPassword());
+        user.setPassword(passwordEncoder.encode(userRequestDto.getPassword()));
 
         return user;
     }

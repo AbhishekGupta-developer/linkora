@@ -29,25 +29,25 @@ public class UserBootstrap implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
-        if(userService.isNoUserPresent()) {
-
-            for (int i = 0; i < 100; i++) {
-
-                UserRequestDto userRequestDto = new UserRequestDto();
-
-                userRequestDto.setFirstName(faker.name().firstName());
-                userRequestDto.setLastName(faker.name().lastName());
-                userRequestDto.setEmail("user" + i + "@example.com");
-                userRequestDto.setPassword("Password@123");
-
-                userRequestDto.setGender(
-                        random.nextBoolean() ? Gender.MALE : Gender.FEMALE
-                );
-
-                userService.registerUser(userRequestDto);
-            }
-
-            logger.info("Successfully registered 100 random users!");
-        }
+//        if(userService.isNoUserPresent()) {
+//
+//            for (int i = 0; i < 100; i++) {
+//
+//                UserRequestDto userRequestDto = new UserRequestDto();
+//
+//                userRequestDto.setFirstName(faker.name().firstName());
+//                userRequestDto.setLastName(faker.name().lastName());
+//                userRequestDto.setEmail("user" + i + "@example.com");
+//                userRequestDto.setPassword("Password@123");
+//
+//                userRequestDto.setGender(
+//                        random.nextBoolean() ? Gender.MALE : Gender.FEMALE
+//                );
+//
+//                userService.registerUser(userRequestDto);
+//            }
+//
+//            logger.info("Successfully registered 100 random users!");
+//        }
     }
 }

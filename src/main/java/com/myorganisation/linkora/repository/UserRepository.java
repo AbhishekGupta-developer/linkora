@@ -39,4 +39,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
             nativeQuery = true)
     List<User> getAllUsers();
 
+    Optional<User> findByUsername(String username);
+
 }

@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/")
 public class ServerController {
@@ -19,7 +21,12 @@ public class ServerController {
     }
 
     @GetMapping
-    public ResponseEntity<ServerStatusResponseDto> getServerStatus() {
+    public ResponseEntity<Map<String, String>> getServerStatus() {
+        return new ResponseEntity<>(Map.of("status", "Server is live"), HttpStatusCode.valueOf(200));
+    }
+
+    @GetMapping("/details")
+    public ResponseEntity<ServerStatusResponseDto> getServerStatusDetails() {
         return new ResponseEntity<>(serverStatusService.getServerStatus(), HttpStatusCode.valueOf(200));
     }
 }
