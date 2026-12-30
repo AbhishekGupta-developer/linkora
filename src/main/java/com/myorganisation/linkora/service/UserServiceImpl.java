@@ -1,7 +1,9 @@
 package com.myorganisation.linkora.service;
 
+import com.myorganisation.linkora.dto.request.LoginRequestDto;
 import com.myorganisation.linkora.dto.request.UserRequestDto;
 import com.myorganisation.linkora.dto.response.GenericResponseDto;
+import com.myorganisation.linkora.dto.response.LoginResponseDto;
 import com.myorganisation.linkora.dto.response.UserResponseDto;
 import com.myorganisation.linkora.entity.Account;
 import com.myorganisation.linkora.entity.User;
@@ -46,6 +48,11 @@ public class UserServiceImpl implements UserService {
         this.accountRepository = accountRepository;
         this.userMetaDataRepository = userMetaDataRepository;
         this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public LoginResponseDto login(LoginRequestDto loginRequestDto) {
+        return null;
     }
 
     @Override

@@ -2,10 +2,12 @@ package com.myorganisation.linkora.controller;
 
 import com.myorganisation.linkora.dto.request.UserRequestDto;
 import com.myorganisation.linkora.dto.response.GenericResponseDto;
+import com.myorganisation.linkora.dto.response.LoginResponseDto;
 import com.myorganisation.linkora.dto.response.UserResponseDto;
 import com.myorganisation.linkora.entity.User;
 import com.myorganisation.linkora.enums.Gender;
 import com.myorganisation.linkora.service.UserService;
+import com.myorganisation.linkora.util.JwtUtil;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -18,9 +20,23 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final JwtUtil jwtUtil;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, JwtUtil jwtUtil) {
         this.userService = userService;
+        this.jwtUtil = jwtUtil;
+    }
+
+    @PostMapping("/test")
+    public String testJwtToken(@RequestParam String username) {
+        System.out.println(username);
+        return jwtUtil.generateToken(username);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDto> login(@RequestBody LoginResponseDto loginResponseDto) {
+//        return new ResponseEntity<>();
+        return null;
     }
 
     @PostMapping
